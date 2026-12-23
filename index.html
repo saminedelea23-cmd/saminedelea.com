@@ -863,12 +863,22 @@ function sendToSheets(data){
     console.error('[sheets] error de envío', e);
   }
 }
+/* Además, el contacto se guarda en la plataforma (Administrar > Contactos), que
+   avisa a Sami. Si fallara, el envío a Google sigue igual. */
+function sendToPlataforma(data){
+  try {
+    fetch('/api/contacto', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data), keepalive: true})
+      .then(function(r){ if (!r.ok) console.error('[contacto] respuesta', r.status); })
+      .catch(function(){ console.error('[contacto] sin conexión'); });
+  } catch (e) {}
+}
 function nextStep(){
   if (!stepIsValid(steps[current])) return;
   syncFormData();
   if (current === steps.length - 2){
     track('form_submit', formData);
     sendToSheets(formData);
+    sendToPlataforma(formData);
   }
   if (current < steps.length - 1){ showStep(current + 1); document.getElementById('stepsNav').scrollIntoView({behavior:'smooth', block:'start'}); }
 }
