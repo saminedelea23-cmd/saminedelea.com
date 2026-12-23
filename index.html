@@ -373,6 +373,10 @@
   .sticky .txt span{color:var(--muted);font-size:12.5px}
   .sticky .btn{padding:12px 20px;font-size:14px;white-space:nowrap}
   @media (max-width:520px){ .sticky .txt span{display:none} }
+  /* deja libre la esquina donde Netlify pone su etiqueta, para que no tape el botón */
+  @media (max-width:1520px){ .sticky .in{padding-bottom:66px} }
+  .sticky{bottom:-160px}
+  .sticky.show{bottom:0}
 </style>
 </head>
 <body>
