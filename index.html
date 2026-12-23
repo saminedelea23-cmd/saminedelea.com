@@ -107,6 +107,22 @@
   .hdr .brand{font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
   .hdr .brand span{color:var(--red)}
   .hdr .btn{padding:11px 20px;font-size:14px}
+  .hdr .acciones{display:flex;align-items:center;gap:6px}
+  .hdr .login{color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;padding:11px 14px;border-radius:999px;white-space:nowrap}
+  .hdr .login:hover{color:var(--red)}
+  @media (max-width:560px){
+    .hdr .in{padding:14px 16px;gap:8px}
+    .hdr .brand{font-size:16px;white-space:nowrap}
+    .hdr .login{padding:11px 8px;font-size:13px}
+    .hdr .login span{display:none}
+    .hdr .btn{padding:11px 14px;font-size:13px;white-space:nowrap}
+  }
+  @media (max-width:370px){
+    .hdr .in{padding:12px;gap:4px}
+    .hdr .brand{font-size:14px}
+    .hdr .login{padding:11px 5px;font-size:12px}
+    .hdr .btn{padding:10px 11px;font-size:12px}
+  }
 
   /* ---------------- hero ---------------- */
   .hero{padding:64px 0 60px;text-align:center}
@@ -346,7 +362,10 @@
 <header class="hdr">
   <div class="in">
     <a class="brand" href="#top">Sami <span>Nedelea</span></a>
-    <a class="btn" href="#aplicar">Agenda tu llamada</a>
+    <nav class="acciones" aria-label="Accesos">
+      <a class="login" href="/login">Acceso<span> alumnos</span></a>
+      <a class="btn" href="#aplicar">Agenda tu llamada</a>
+    </nav>
   </div>
 </header>
 
@@ -558,6 +577,7 @@
   <div class="wrap">
     <div class="brand">Sami Nedelea</div>
     <div class="links">
+      <a href="/login">Acceso alumnos</a>
       <a href="#">Política de privacidad</a>
       <a href="#">Términos de uso</a>
       <a href="https://www.instagram.com/saminedelea_/" target="_blank" rel="noreferrer">Instagram @saminedelea_</a>
