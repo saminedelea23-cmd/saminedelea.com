@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sami Nedelea — Llamada estratégica gratuita</title>
-<meta name="description" content="Aprende el método de Sami Nedelea para generar ingresos con tu propio negocio digital. Agenda tu llamada estratégica gratuita." />
+<title>Sami Nedelea — Recibe tu clase gratis</title>
+<meta name="description" content="Aprende el método de Sami Nedelea para generar ingresos con tu propio negocio digital. Recibe tu clase gratis." />
 <link rel="icon" href="data:,">
 
 <!--
@@ -31,9 +31,10 @@
      texto (recomendado: VS Code, gratis) y usa buscar (Ctrl+F) "[" para
      encontrarlos uno a uno. El resto del copy ya está listo para usar tal
      cual, pero siéntete libre de ajustarlo a tu voz.
-  3) CALENDLY: busca CALENDLY_URL más abajo (aparece 2 veces) y pon tu enlace
-     real de Calendly (créalo gratis en calendly.com). Mientras tanto el botón
-     abre un aviso en vez de romper la página.
+  3) CLASE GRATIS: cuando tengas el vídeo, pon su ruta en VIDEO_PREVIA (el
+     trozo de la portada) y VIDEO_CLASE (la clase completa), más abajo en el
+     <script>. Mientras estén vacíos se ve el cuadro negro «PRÓXIMAMENTE...».
+     El número y el mensaje de WhatsApp están en el mismo sitio.
   4) INSTAGRAM: ya está enlazado a @saminedelea_.
   5) CRM (Google Sheets): cada envío del formulario puede guardarse solo
      como fila en una hoja de cálculo tuya. Sigue los pasos de
@@ -47,15 +48,16 @@
 
 <style>
   :root{
-    --bg:#0a0a0b;
-    --bg-soft:#161619;
+    --bg:#080d0e;
+    --bg-soft:#0c1415;
     --ink:#f5f5f6;
-    --muted:#a8a8b0;
-    --muted-2:#7c7c85;
-    --line:#28282e;
+    --muted:#c3cfcf;
+    --muted-2:#a3b3b3;
+    --line:#234041;
     --accent:#ffffff;
     --accent-ink:#0a0a0b;
     --red:#1fd8cf;
+    --rojo:#ff4d4d;
     --radius:14px;
     --maxw:1080px;
     --font-display:'Hanken Grotesk','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -68,6 +70,13 @@
     font-family:var(--font-body);
     -webkit-font-smoothing:antialiased;
     line-height:1.5;
+  }
+  /* fondo: negro arriba y turquesa abajo, con una onda suave. Queda fijo mientras se baja */
+  html{background:var(--bg)}
+  body{background:transparent}
+  body::before{
+    content:'';position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+    background:var(--bg) url(images/fondo.jpg) center/100% 100% no-repeat;
   }
   img{max-width:100%;display:block}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
@@ -95,7 +104,33 @@
   .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
   .btn--pulse{animation:pulse 2.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(11,11,12,.14)}50%{box-shadow:0 0 0 14px rgba(11,11,12,0)}}
-  .arrow{display:inline-block}
+  .arrow{display:inline-block;transition:transform .2s ease}
+  .btn:hover .arrow{transform:translateY(3px)}
+  .btn:focus-visible,.clase:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn--turq{position:relative;overflow:hidden;background:var(--red);color:#04110f;font-weight:800;animation:brillo 2.4s ease-in-out infinite}
+  .btn--turq::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:destello 3.6s ease-in-out infinite}
+  .btn--turq:hover{transform:translateY(-3px) scale(1.03);background:#3ff0e6}
+  .btn--turq:active{transform:scale(.97)}
+  @keyframes brillo{0%,100%{box-shadow:0 0 0 0 rgba(31,216,207,.45)}50%{box-shadow:0 0 0 14px rgba(31,216,207,0),0 0 34px rgba(31,216,207,.35)}}
+  @keyframes destello{0%,55%{left:-60%}100%{left:130%}}
+  .btn--wa{white-space:nowrap;background:#25d366;color:#04140a;font-weight:800;animation:brillo-wa 2.4s ease-in-out infinite}
+  .btn--wa:hover{transform:translateY(-3px) scale(1.03);background:#3be57b}
+  .btn--wa:active{transform:scale(.97)}
+  @keyframes brillo-wa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+  @media (prefers-reduced-motion:reduce){.btn,.btn--turq::after{animation:none}}
+  @media (max-width:480px){.btn--wa{padding:20px 22px;font-size:16px}}
+  #aplicar{scroll-margin-top:60px}
+  .steps-nav{scroll-margin-top:100px}
+
+  /* ---------------- hueco de la clase gratis ---------------- */
+  .clase{
+    display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;padding:0;margin:0;
+    background:#000;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:#fff;
+    font-family:var(--font-display);font-weight:800;font-size:clamp(20px,4.4vw,40px);letter-spacing:.06em;
+  }
+  button.clase{cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+  button.clase:hover{border-color:var(--red);transform:translateY(-2px)}
+  .clase video{width:100%;height:100%;object-fit:cover;display:block}
 
   /* ---------------- header ---------------- */
   .hdr{
@@ -125,7 +160,7 @@
   }
 
   /* ---------------- hero ---------------- */
-  .hero{padding:64px 0 60px;text-align:center}
+  .hero{padding:64px 20px 60px;text-align:center}
   .kicker{
     display:inline-flex;align-items:center;gap:8px;
     background:var(--bg-soft);border:1px solid var(--line);
@@ -134,40 +169,23 @@
   }
   .kicker .dot{width:7px;height:7px;border-radius:999px;background:var(--red)}
   .hero .sub{color:var(--muted);font-size:19px;max-width:56ch;margin:18px auto 0}
-  .hero-media{
-    margin:40px auto 0;max-width:880px;position:relative;
-    border-radius:20px;overflow:hidden;border:1px solid var(--line);
-    box-shadow:0 30px 60px -30px rgba(0,0,0,.25);
-    cursor:pointer;background:#000;
-  }
-  .hero-media img{width:100%;display:block;opacity:.92}
-  .hero-media .play{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  }
-  .hero-media .play span{
-    width:74px;height:74px;border-radius:999px;background:#fff;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
-  }
-  .ph-tag{
-    position:absolute;bottom:14px;left:14px;background:rgba(0,0,0,.7);color:#fff;
-    font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;letter-spacing:.03em;
-  }
+  .hero-media{margin:44px auto 0;max-width:880px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 
   /* ---------------- story / antes-después ---------------- */
   .story{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
-  .ba-photos{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+  .ba-photos{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;max-width:900px;margin:0 auto;width:100%}
+  .ba{margin:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg-soft)}
+  .ba figcaption{padding:18px 20px 22px;font-size:17px;line-height:1.5;color:var(--ink)}
+  .ba figcaption b{color:var(--rojo);font-weight:800}
   .ba-photo{
-    position:relative;border-radius:20px;overflow:hidden;
-    border:1px solid var(--line);background:var(--bg-soft);
-    aspect-ratio:4/3;
+    position:relative;overflow:hidden;aspect-ratio:3/4;
   }
   .ba-photo img{
-    width:100%;height:100%;object-fit:contain;pointer-events:none;
+    width:100%;height:100%;object-fit:cover;pointer-events:none;
     -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
   }
   .ba-arrow{
-    display:flex;align-items:center;justify-content:center;flex:none;
+    display:flex;align-items:center;justify-content:center;flex:none;align-self:center;
     width:40px;height:40px;border-radius:999px;background:var(--red);color:#0a0a0b;
     font-size:18px;font-weight:900;
   }
@@ -364,7 +382,7 @@
     <a class="brand" href="#top">Sami <span>Nedelea</span></a>
     <nav class="acciones" aria-label="Accesos">
       <a class="login" href="/login">Acceso<span> alumnos</span></a>
-      <a class="btn" href="#aplicar">Agenda tu llamada</a>
+      <a class="btn" href="#aplicar">Recibe tu clase gratis</a>
     </nav>
   </div>
 </header>
@@ -377,18 +395,18 @@
     <h1 class="display">
       Aprende cómo pasé de <span class="accent">0 a hacer +5 cifras al mes con IA Dropshipping</span>
     </h1>
-    <p class="sub">
-      Mira mi clase gratuita y agenda una llamada con mi equipo para valorar tu situación y saber si realmente podemos ayudarte.
-    </p>
-
-    <div class="hero-media" id="heroMedia" onclick="goToForm('hero_media')">
-      <img src="images/hero.jpg" alt="Sami Nedelea"
-        onerror="this.onerror=null;this.src='https://placehold.co/1120x630/161619/7c7c85?text=Guarda+tu+foto+como+images%2Fhero.jpg'" />
+    <div class="cta-row" style="margin-top:30px">
+      <a href="#aplicar" class="btn btn--lg btn--turq" onclick="track('cta_click',{loc:'hero_top'})">
+        RECIBIR CLASE GRATIS YA <span class="arrow">↓</span>
+      </a>
     </div>
+
+    <!-- Vista previa de la clase gratis: al pinchar lleva al formulario -->
+    <button type="button" class="clase hero-media" id="clasePrevia" aria-label="Clase gratis, próximamente. Ir al formulario" onclick="goToForm('hero_media')">PRÓXIMAMENTE...</button>
 
     <div class="cta-row" style="margin-top:34px">
       <a href="#aplicar" class="btn btn--lg btn--pulse" onclick="track('cta_click',{loc:'hero'})">
-        AGENDAR MI LLAMADA GRATIS <span class="arrow">↓</span>
+        RECIBE TU CLASE GRATIS <span class="arrow">↓</span>
       </a>
     </div>
   </section>
@@ -405,24 +423,28 @@
         </div>
 
         <div class="ba-photos">
-          <div class="ba-photo" oncontextmenu="return false">
-            <span class="badge">Antes</span>
-            <img src="images/antes.jpg" alt="Foto de antes de Sami Nedelea" draggable="false"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x600/161619/7c7c85?text=Guarda+tu+foto+como%0Aimages%2Fantes.jpg'" />
-          </div>
+          <figure class="ba">
+            <div class="ba-photo" oncontextmenu="return false">
+              <span class="badge">Antes</span>
+              <img src="images/antes.jpg" alt="Sami Nedelea antes" draggable="false" />
+            </div>
+            <figcaption>Un chaval <b>de un barrio de Madrid</b>, completamente <b>perdido</b>, estudiando y <b>viviendo una vida que odiaba</b>.</figcaption>
+          </figure>
           <div class="ba-arrow" aria-hidden="true">→</div>
-          <div class="ba-photo" oncontextmenu="return false">
-            <span class="badge dark">Después</span>
-            <img src="images/despues.jpg" alt="Foto de después de Sami Nedelea" draggable="false"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x600/161619/7c7c85?text=Guarda+tu+foto+como%0Aimages%2Fdespues.jpg'" />
-          </div>
+          <figure class="ba">
+            <div class="ba-photo" oncontextmenu="return false">
+              <span class="badge dark">Después</span>
+              <img src="images/hero.jpg" alt="Sami Nedelea después, en Dubái" draggable="false" />
+            </div>
+            <figcaption>Viviendo <b>en Dubái</b> con <b>la vida de mis sueños</b>, trabajando <b>desde mi ordenador</b> y <b>generando miles</b> desde cualquier parte del mundo.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============================= RESULTADOS ============================ -->
-  <section class="block" style="background:var(--bg-soft)">
+  <section class="block">
     <div class="wrap">
       <div class="head">
         <h2 class="display">Algunos resultados de mis alumnos</h2>
@@ -454,10 +476,10 @@
 
 
   <!-- ============================ FORMULARIO ============================ -->
-  <section class="block" id="aplicar" style="background:var(--bg-soft)">
+  <section class="block" id="aplicar">
     <div class="wrap">
       <div class="head">
-        <h2 class="display">Agenda tu llamada gratuita</h2>
+        <h2 class="display">TU TURNO DE EMPEZAR</h2>
         <p class="lede">Recibe la clase gratis ahora y empieza hoy mismo.</p>
       </div>
 
@@ -555,12 +577,13 @@
           <div class="step" data-step="2">
             <div class="success">
               <div class="check">✓</div>
-              <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:8px">¡Ya casi está!</h3>
-              <p style="color:var(--muted);margin-bottom:26px">Elige el horario que mejor te venga para tu llamada gratuita.</p>
-              <!-- [PLACEHOLDER] CALENDLY_URL: sustituye por tu enlace real, ej:
-                   https://calendly.com/saminedelea/llamada-estrategica -->
-              <a id="calendlyBtn" class="btn btn--lg" href="#" target="_blank" rel="noreferrer">
-                Agendar mi llamada ahora <span class="arrow">↓</span>
+              <h3 style="font-size:24px;margin-bottom:22px">¡Ya está!</h3>
+              <!-- Clase completa: sale aquí cuando se rellene VIDEO_CLASE -->
+              <div class="clase" id="claseCompleta">PRÓXIMAMENTE...</div>
+              <h3 style="font-size:clamp(20px,4.5vw,26px);margin:30px 0 20px">ESCRIBE A SAMI PARA EMPEZAR</h3>
+              <a id="whatsappBtn" class="btn btn--lg btn--wa" href="https://wa.me/34624237761" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.3 6.6l.9-1.7-2-1.1-.9.8c-1-.4-1.9-1.3-2.300-2.300l.8-.9-1-2z" fill="currentColor" stroke="none"/></svg>
+                Escribir por WhatsApp
               </a>
             </div>
           </div>
@@ -592,8 +615,8 @@
 <!-- ============================== STICKY BAR ============================ -->
 <div class="sticky" id="stickyBar">
   <div class="in">
-    <div class="txt"><b>Tu llamada gratuita te espera</b><span>Plazas limitadas esta semana</span></div>
-    <a href="#aplicar" class="btn" onclick="track('cta_click',{loc:'sticky'})">Agendar ahora <span class="arrow">↓</span></a>
+    <div class="txt"><b>Tu clase gratuita te espera</b><span>Plazas limitadas esta semana</span></div>
+    <a href="#aplicar" class="btn" onclick="track('cta_click',{loc:'sticky'})">Recibe tu clase gratis <span class="arrow">↓</span></a>
   </div>
 </div>
 
@@ -607,24 +630,18 @@
 
 <script>
 /* ====================== CONFIG — edita aquí ====================== */
-// [PLACEHOLDER] Pon tu URL real de Calendly aquí (créala gratis en calendly.com)
-var CALENDLY_URL = "https://calendly.com/saminedelea23/30min";
-
-document.getElementById('calendlyBtn').href = CALENDLY_URL;
-document.getElementById('calendlyBtn').addEventListener('click', function(e){
-  if (CALENDLY_URL.indexOf('TU-USUARIO') !== -1) {
-    e.preventDefault();
-    alert('Falta configurar tu enlace de Calendly. Sustituye CALENDLY_URL en el <script> del index.html por tu enlace real.');
-  } else {
-    track('calendly_open', {});
-  }
-});
+// Clase gratis. Vacío = cuadro negro con «PRÓXIMAMENTE...».
+var VIDEO_PREVIA = '';  // portada, p. ej. 'images/clase-previa.mp4' (sin sonido, al pinchar va al formulario)
+var VIDEO_CLASE = '';   // tras el formulario, p. ej. 'images/clase.mp4'
+// WhatsApp al que se escribe después del formulario.
+var WHATSAPP = '34624237761';
+var WHATSAPP_MENSAJE = 'Quiero recibir la clase/llamada gratuita para empezar.';
 
 /* [PLACEHOLDER] Número de capturas/fotos de testimonios a mostrar en el carrusel */
 var RESULT_PHOTOS_COUNT = 4;
 /* [PLACEHOLDER] Vídeos de resultados — van mezclados con las fotos, se mueven
    igual que ellas y al pincharlos se abren a pantalla completa. Añade más
-   guardando images/resultado-video-2.mp4, etc. y sumándolo a esta lista. */
+   guardando images/resultado-video-2.mp4 y su vista previa .jpg y sumándolo a esta lista. */
 var RESULT_VIDEOS = ['images/resultado-video-1.mp4'];
 /* Número de filas del carrusel (se reparten las fotos y vídeos entre ellas) */
 var RESULT_ROWS = 2;
@@ -649,6 +666,22 @@ var GOOGLE_FORM_FIELDS = {
 
 function track(name, params){ try{ console.log('[track]', name, params); }catch(e){} }
 function goToForm(loc){ track('cta_click', {loc: loc}); document.getElementById('aplicar').scrollIntoView({behavior:'smooth'}); }
+
+/* ---- clase gratis y WhatsApp ---- */
+(function(){
+  var wa = document.getElementById('whatsappBtn');
+  wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(WHATSAPP_MENSAJE);
+  wa.addEventListener('click', function(){ track('whatsapp_open', {}); });
+  function pon(id, src, previa){
+    if (!src) return;
+    var v = document.createElement('video'), caja = document.getElementById(id);
+    v.playsInline = true; v.preload = 'metadata';
+    if (previa){ v.muted = true; v.loop = true; v.autoplay = true; caja.setAttribute('aria-label', 'Clase gratis. Ir al formulario'); } else v.controls = true;
+    v.src = src; caja.textContent = ''; caja.appendChild(v);
+  }
+  pon('clasePrevia', VIDEO_PREVIA, true);
+  pon('claseCompleta', VIDEO_CLASE, false);
+})();
 
 /* ---- carrusel de resultados (se mueve solo) ---- */
 /* Cada tarjeta de foto busca images/testimonio-N.jpg; si no existe, se ve un
@@ -685,7 +718,8 @@ function makeTcard(item){
     vid.src = item.src;
     vid.muted = true;
     vid.playsInline = true;
-    vid.preload = 'auto';
+    vid.preload = 'none';
+    vid.poster = item.src.replace(/\.mp4$/, '.jpg'); /* vista previa: misma foto que el vídeo, en .jpg */
     var play = document.createElement('span');
     play.className = 'tcard-play';
     play.innerHTML = '<span>▶</span>';
@@ -832,7 +866,7 @@ function nextStep(){
     track('form_submit', formData);
     sendToSheets(formData);
   }
-  if (current < steps.length - 1) showStep(current + 1);
+  if (current < steps.length - 1){ showStep(current + 1); document.getElementById('stepsNav').scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 function prevStep(){ if (current > 0) showStep(current - 1); }
 updateStepsNav(0);
@@ -854,7 +888,7 @@ document.querySelectorAll('#applyForm .choice-grid, #applyForm .choice-list').fo
 /* ---- sticky bar visibility ---- */
 window.addEventListener('scroll', function(){
   var y = window.scrollY;
-  var show = y > 600 && (window.innerHeight + y) < (document.body.scrollHeight - 420);
+  var show = y > 600 && document.getElementById('aplicar').getBoundingClientRect().top > window.innerHeight * .7;
   document.getElementById('stickyBar').classList.toggle('show', show);
 }, {passive:true});
 </script>
